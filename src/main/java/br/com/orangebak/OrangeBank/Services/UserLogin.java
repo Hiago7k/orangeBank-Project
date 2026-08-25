@@ -43,6 +43,9 @@ public class UserLogin {
                     BufferedReader buffer = new BufferedReader(new FileReader(path));
                     while (true) {
                         String line = buffer.readLine();
+                        System.out.println(line);
+                        System.out.println(email);
+                        System.out.println(password);
                         if (line == null) {
                             break;
                         }
@@ -54,7 +57,6 @@ public class UserLogin {
                             System.out.println("Invalid Credentials");
                         }
                     }
-
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
