@@ -18,18 +18,12 @@ public class UserLogin {
     private String password;
     private Scanner keyboard = new Scanner(System.in);
 
-    private List<Users> listUsers = new ArrayList<>();
-    private List<String> usersHistory = new ArrayList<>();
-    public void saveUserCredentials(Users users) {
-        listUsers.add(users);
-    };
 
     public void Login() throws IOException {
         System.out.println("Type your option: ");
         System.out.println("1. Login");
         System.out.println("2. Create a new Account");
         int answerUser = keyboard.nextInt();
-
 
         switch (answerUser) {
 
@@ -40,29 +34,24 @@ public class UserLogin {
                 System.out.println("Your Password");
                 password = keyboard.next();
 
-               String json = "C:\\Projetos\\OrangeBank\\OrangeBank\\users.jsonl";
-
                Users users = new Users(email,password);
                Gson gson = new Gson();
-               Users meuUsers = gson.fromJson(json, Users.class);
-               System.out.println(meuUsers.toString());
-                System.out.println("@#@#@#@#@#@#@#");
+
+                String path = "users.jsonl";
 
                 try {
-                    FileReader reader = new FileReader("users.jsonl");
-                    BufferedReader buffer = new BufferedReader(reader);
+                    BufferedReader buffer = new BufferedReader(new FileReader(path));
                     while (true) {
                         String line = buffer.readLine();
                         if (line == null) {
                             break;
                         }
-
                         if(line.contains(email) || line.contains(password))
                         {
                             System.out.println("SUCCESS ACCESS REALIZED");
                             break;
                         } else {
-                            System.out.println("FAIL");
+                            System.out.println("Invalid Credentials");
                         }
                     }
 
@@ -91,10 +80,7 @@ public class UserLogin {
 
                 FileWriter bdUsers = new FileWriter(nameOfFile, true);
                 bdUsers.write(gson.toJson(myUsers));
-                System.out.println("salvando informações no nosso banco de dados");
-                saveUserCredentials(myUsers);
                 bdUsers.close();
-
                 break;
             default:
                 System.out.println("Invalid Options, type another valid number");
