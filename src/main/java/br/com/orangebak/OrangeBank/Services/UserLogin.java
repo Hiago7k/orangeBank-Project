@@ -42,9 +42,10 @@ public class UserLogin {
                     BufferedReader buffer = new BufferedReader(new FileReader(path));
                     while (true) {
                         String line = buffer.readLine();
-                        userInfoSave.add(line);
                         if (line == null) {
                             break;
+                        }else {
+                            userInfoSave.add(line);
                         }
                     }
                 } catch (Exception e) {
@@ -58,6 +59,7 @@ public class UserLogin {
                 }
 
                 // Streams
+                // ta retornando alguma linha null
                 userInfoSave.stream()
                         .filter(t -> t.contains(email))
                         .filter(t -> t.contains(password))
