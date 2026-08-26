@@ -17,7 +17,7 @@ public class UserLogin {
     private String email;
     private String password;
     private Scanner keyboard = new Scanner(System.in);
-
+    private String teste;
 
     public void Login() throws IOException {
         System.out.println("Type your option: ");
@@ -36,8 +36,7 @@ public class UserLogin {
 
                Users users = new Users(email,password);
                Gson gson = new Gson();
-
-                String path = "users.jsonl";
+               String path = "users.jsonl";
 
                 try {
                     BufferedReader buffer = new BufferedReader(new FileReader(path));
@@ -48,23 +47,18 @@ public class UserLogin {
                             break;
                         }
                     }
-                    System.out.println("--------------------------");
-                    System.out.println("De fora do while");
-                    for(var checking: userInfoSave){
-                        // valida se o email esta dento   valida se a senha esta dentro
-                        // ambos precisam ser true, para passar
-                        if((email.contains(checking)) && (password.contains(checking))){
-                            System.out.println("Access Allowed");
-                        }else {
-                            System.out.println("Declined! User not registered");
-                            break;
-                        }
-                    }
-                    System.out.println("--------------------------");
-
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
+
+                System.out.println("--------------------------");
+                System.out.println("De fora do while");
+                for(var checking: userInfoSave){
+                    System.out.println(checking);
+                }
+                System.out.println("--------------------------");
+
+
                 break;
 
             case 2:
