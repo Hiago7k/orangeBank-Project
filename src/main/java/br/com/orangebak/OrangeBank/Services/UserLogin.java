@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class UserLogin {
     private List<String> userInfoSave = new ArrayList<>();
@@ -54,16 +55,9 @@ public class UserLogin {
 
                 System.out.println("--------------------------");
                 System.out.println("De fora do while");
-                for(var checking: userInfoSave){
-                    System.out.println(checking);
-                }
-
                 // Streams
-                // ta retornando alguma linha null
-                userInfoSave.stream()
-                        .filter(t -> t.contains(email))
-                        .filter(t -> t.contains(password))
-                        .forEach(System.out::println);
+                // ta retornando alguma linha null resolvido
+                // criar uma lista utilizando stream para pegar todos
                 System.out.println("--------------------------");
 
 
