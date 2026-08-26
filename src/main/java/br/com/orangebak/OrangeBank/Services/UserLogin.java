@@ -55,11 +55,13 @@ public class UserLogin {
                 System.out.println("De fora do while");
                 for(var checking: userInfoSave){
                     System.out.println(checking);
-                    if(email.contains(checking)){
-                        System.out.println("abobora");
-                    }
                 }
 
+                // Streams
+                userInfoSave.stream()
+                        .filter(t -> t.contains(email))
+                        .filter(t -> t.contains(password))
+                        .forEach(System.out::println);
                 System.out.println("--------------------------");
 
 
