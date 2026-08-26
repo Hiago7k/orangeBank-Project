@@ -50,24 +50,16 @@ public class UserLogin {
                         if (line == null) {
                             break;
                         }
-                        if(line.contains(email) || line.contains(password))
-                        {
-                            System.out.println("SUCCESS ACCESS REALIZED");
 
-                            for(var test: userInfoSave){
-                                System.out.println(test);
-                            }
-
-                            break;
-                        } else {
-                            System.out.println("Invalid Credentials");
-
-                            for(var test: userInfoSave){
-                                System.out.println(test);
-                            }
-
-                        }
                     }
+                    System.out.println("--------------------------");
+                    System.out.println("De fora do while");
+                    for(var test: userInfoSave){
+                        System.out.println("========================");
+                        System.out.println(test);
+                    }
+                    System.out.println("--------------------------");
+
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
