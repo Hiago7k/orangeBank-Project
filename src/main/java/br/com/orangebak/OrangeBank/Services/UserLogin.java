@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class UserLogin {
-
+    private List<String> userInfoSave = new ArrayList<>();
     private String email;
     private String password;
     private Scanner keyboard = new Scanner(System.in);
@@ -46,15 +46,26 @@ public class UserLogin {
                         System.out.println(line);
                         System.out.println(email);
                         System.out.println(password);
+                        userInfoSave.add(line); // Texting for saving all users in list
                         if (line == null) {
                             break;
                         }
                         if(line.contains(email) || line.contains(password))
                         {
                             System.out.println("SUCCESS ACCESS REALIZED");
+
+                            for(var test: userInfoSave){
+                                System.out.println(test);
+                            }
+
                             break;
                         } else {
                             System.out.println("Invalid Credentials");
+
+                            for(var test: userInfoSave){
+                                System.out.println(test);
+                            }
+
                         }
                     }
                 } catch (Exception e) {
