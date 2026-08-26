@@ -43,20 +43,22 @@ public class UserLogin {
                     BufferedReader buffer = new BufferedReader(new FileReader(path));
                     while (true) {
                         String line = buffer.readLine();
-                        System.out.println(line);
-                        System.out.println(email);
-                        System.out.println(password);
-                        userInfoSave.add(line); // Texting for saving all users in list
+                        userInfoSave.add(line);
                         if (line == null) {
                             break;
                         }
-
                     }
                     System.out.println("--------------------------");
                     System.out.println("De fora do while");
-                    for(var test: userInfoSave){
-                        System.out.println("========================");
-                        System.out.println(test);
+                    for(var checking: userInfoSave){
+                        // valida se o email esta dento   valida se a senha esta dentro
+                        // ambos precisam ser true, para passar
+                        if((email.contains(checking)) && (password.contains(checking))){
+                            System.out.println("Access Allowed");
+                        }else {
+                            System.out.println("Declined! User not registered");
+                            break;
+                        }
                     }
                     System.out.println("--------------------------");
 
