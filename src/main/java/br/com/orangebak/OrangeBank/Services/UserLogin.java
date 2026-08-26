@@ -55,7 +55,11 @@ public class UserLogin {
                 System.out.println("De fora do while");
                 for(var checking: userInfoSave){
                     System.out.println(checking);
+                    if(email.contains(checking)){
+                        System.out.println("abobora");
+                    }
                 }
+
                 System.out.println("--------------------------");
 
 
