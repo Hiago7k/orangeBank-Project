@@ -1,7 +1,20 @@
 package br.com.orangebak.OrangeBank.Models;
 
-import com.fasterxml.jackson.annotation.JsonAlias;
 
-public record Users( @JsonAlias("email" )String email,
-                     @JsonAlias("password") String password) {
+public class Users{
+    private String name;
+    private String password;
+
+    public Users(String name, String password) {
+        this.name = name;
+        this.password = password;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPassword() {
+        return password;
+    }
 }

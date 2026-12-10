@@ -14,11 +14,19 @@ import java.util.Scanner;
 import java.util.stream.Collectors;
 
 public class UserLogin {
-    private List<String> userInfoSave = new ArrayList<>();
+    private List<Users> userInfoSave = new ArrayList<>();
     private String email;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
     private String password;
     private Scanner keyboard = new Scanner(System.in);
-    private String teste;
 
     public void Login() throws IOException {
         System.out.println("Type your option: ");
@@ -29,38 +37,29 @@ public class UserLogin {
         switch (answerUser) {
 
             case 1:
-                System.out.println("Type your Credentials");
+                System.out.println("=== Type your Credentials ===");
+
                 System.out.println("Your Email: ");
                 email = keyboard.next();
                 System.out.println("Your Password");
                 password = keyboard.next();
 
-               Users users = new Users(email,password);
-               Gson gson = new Gson();
-               String path = "users.jsonl";
 
-                try {
-                    BufferedReader buffer = new BufferedReader(new FileReader(path));
-                    while (true) {
-                        String line = buffer.readLine();
-                        if (line == null) {
-                            break;
-                        }else {
-                            userInfoSave.add(line);
-                        }
+               String path = "users.jsonl";
+                int contador = 0;
+                for (Users user : userInfoSave){
+                    if (user.getName().equals(email) && user.getPassword().equals(password)){
+                        System.out.printf("Welcome Login ok!%n");
+                        return;
+                    }else {
+                        contador++;
                     }
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
                 }
 
-                System.out.println("--------------------------");
-                System.out.println("De fora do while");
-                // Streams
-                // ta retornando alguma linha null resolvido
-                // criar uma lista utilizando stream para pegar todos
-                System.out.println("--------------------------");
-
-
+                if (contador == userInfoSave.size()){
+                    System.out.printf("user not registred%n");
+                    return;
+                }
                 break;
 
             case 2:
@@ -70,20 +69,14 @@ public class UserLogin {
                 System.out.println("password: ");
                 password = keyboard.next();
                 Users myUsers = new Users(email, password);
+                userInfoSave.add(myUsers);
 
-                if (password.length() <= 3) {
-                    System.out.println("Your password is weak, min character is 4");
-                    break;
-                }
+//
+//                try {
+//
+//                }catch (IOException e)
 
-                 gson = new GsonBuilder()
-                        .setPrettyPrinting()
-                        .create();
-                String nameOfFile = "users.jsonl";
 
-                FileWriter bdUsers = new FileWriter(nameOfFile, true);
-                bdUsers.write(gson.toJson(myUsers));
-                bdUsers.close();
                 break;
             default:
                 System.out.println("Invalid Options, type another valid number");
