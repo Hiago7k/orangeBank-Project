@@ -45,11 +45,9 @@ public class UserLogin {
                 System.out.println("Your Password");
                 password = keyboard.nextLine();
 
-                int contador = 0;
-
                 String path = "C:\\Projetos\\OrangeBank\\users.jsonl";
 
-                try (BufferedReader bf = new BufferedReader(new FileReader("users"))){
+                try (BufferedReader bf = new BufferedReader(new FileReader(path))){
 
                     String line = bf.readLine();
 
