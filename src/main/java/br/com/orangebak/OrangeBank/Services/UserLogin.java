@@ -52,8 +52,11 @@ public class UserLogin {
                     String line = bf.readLine();
 
                     while (line != null){
-                        System.out.printf("%s%n", line);
+                        if (line.endsWith(email) && line.endsWith(password)){
+                            System.out.printf("Access Allowed%n");
+                        }
                          line = bf.readLine();
+                        return;
                     }
 
 
