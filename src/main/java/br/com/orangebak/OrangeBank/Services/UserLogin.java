@@ -33,6 +33,7 @@ public class UserLogin {
         System.out.println("1. Login");
         System.out.println("2. Create a new Account");
         int answerUser = keyboard.nextInt();
+        keyboard.nextLine();
 
         switch (answerUser) {
 
@@ -40,26 +41,26 @@ public class UserLogin {
                 System.out.println("=== Type your Credentials ===");
 
                 System.out.println("Your Email: ");
-                email = keyboard.next();
+                email = keyboard.nextLine();
                 System.out.println("Your Password");
-                password = keyboard.next();
+                password = keyboard.nextLine();
 
-
-               String path = "users.jsonl";
                 int contador = 0;
-                for (Users user : userInfoSave){
-                    if (user.getName().equals(email) && user.getPassword().equals(password)){
-                        System.out.printf("Welcome Login ok!%n");
-                        return;
-                    }else {
-                        contador++;
+
+                String path = "C:\\Projetos\\OrangeBank\\users.jsonl";
+
+                try (BufferedReader bf = new BufferedReader(new FileReader("users"))){
+
+                    String line = bf.readLine();
+
+                    while (line != null){
+                        System.out.printf("%s%n", line);
+                         line = bf.readLine();
                     }
+
+
                 }
 
-                if (contador == userInfoSave.size()){
-                    System.out.printf("user not registred%n");
-                    return;
-                }
                 break;
 
             case 2:
@@ -81,7 +82,7 @@ public class UserLogin {
             default:
                 System.out.println("Invalid Options, type another valid number");
                 break;
-        };
-    };
-};
+        }
+    }
+}
 
